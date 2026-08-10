@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>조해정 시작페이지</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+
+      background: #ffffff;
+      color: #202124;
+
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "Noto Sans KR",
+        Arial,
+        sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+    }
+
+    /* 이름 */
+    h1 {
+      font-size: clamp(44px, 8vw, 72px);
+      font-weight: 800;
+      letter-spacing: -3px;
+      margin-bottom: 14px;
+    }
+
+    /* 컬러 포인트 */
+    .color-line {
+      width: 130px;
+      height: 5px;
+      margin: 0 auto 24px;
+      border-radius: 20px;
+
+      background: linear-gradient(
+        90deg,
+        #4285f4 0%,
+        #4285f4 25%,
+        #ea4335 25%,
+        #ea4335 50%,
+        #fbbc05 50%,
+        #fbbc05 75%,
+        #34a853 75%,
+        #34a853 100%
+      );
+    }
+
+    /* 날짜 */
+    .date {
+      font-size: 17px;
+      color: #5f6368;
+      margin-bottom: 8px;
+    }
+
+    /* 시간 */
+    .time {
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 42px;
+      letter-spacing: 1px;
+    }
+
+    /* 검색창 */
+    .search-box {
+      display: flex;
+      align-items: center;
+      width: 100%;
+
+      padding: 7px 8px 7px 20px;
+
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 32px;
+
+      box-shadow: 0 4px 14px rgba(60, 64, 67, 0.1);
+
+      transition: 0.2s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: #4285f4;
+      box-shadow: 0 6px 20px rgba(66, 133, 244, 0.18);
+    }
+
+    .search-icon {
+      margin-right: 10px;
+      font-size: 20px;
+      color: #5f6368;
+    }
+
+    #searchInput {
+      flex: 1;
+
+      border: none;
+      outline: none;
+
+      padding: 13px 4px;
+
+      background: transparent;
+
+      font-size: 17px;
+      color: #202124;
+
+      min-width: 0;
+    }
+
+    #searchInput::placeholder {
+      color: #9aa0a6;
+    }
+
+    .search-button {
+      border: none;
+      border-radius: 25px;
+
+      padding: 13px 22px;
+
+      background: #4285f4;
+      color: #ffffff;
+
+      font-size: 15px;
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition: 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .search-button:hover {
+      background: #3367d6;
+      transform: translateY(-1px);
+    }
+
+    /* 바로가기 제목 */
+    .shortcut-title {
+      margin-top: 42px;
+      margin-bottom: 18px;
+
+      font-size: 14px;
+      color: #80868b;
+    }
+
+    /* 바로가기 영역 */
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .shortcut {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      gap: 10px;
+
+      padding: 18px 8px;
+
+      background: #ffffff;
+
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+
+      color: #3c4043;
+      text-decoration: none;
+
+      font-size: 14px;
+      font-weight: 600;
+
+      box-shadow: 0 2px 7px rgba(60, 64, 67, 0.06);
+
+      transition: 0.2s ease;
+    }
+
+    .shortcut:hover {
+      transform: translateY(-4px);
+
+      box-shadow: 0 8px 20px rgba(60, 64, 67, 0.13);
+    }
+
+    /* 바로가기 아이콘 */
+    .icon {
+      width: 45px;
+      height: 45px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      border-radius: 14px;
+
+      color: #ffffff;
+
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .chatgpt {
+      background: #202124;
+    }
+
+    .gmail {
+      background: #ea4335;
+    }
+
+    .drive {
+      background: #fbbc05;
+      color: #333333;
+    }
+
+    .calendar {
+      background: #4285f4;
+    }
+
+    .youtube {
+      background: #ff0000;
+    }
+
+    /* 각 버튼 포인트 색상 */
+    .shortcut:nth-child(1):hover {
+      border-color: #202124;
+    }
+
+    .shortcut:nth-child(2):hover {
+      border-color: #ea4335;
+    }
+
+    .shortcut:nth-child(3):hover {
+      border-color: #fbbc05;
+    }
+
+    .shortcut:nth-child(4):hover {
+      border-color: #4285f4;
+    }
+
+    .shortcut:nth-child(5):hover {
+      border-color: #34a853;
+    }
+
+    .footer {
+      margin-top: 42px;
+
+      color: #bdc1c6;
+      font-size: 12px;
+    }
+
+    /* 태블릿 */
+    @media (max-width: 700px) {
+      .shortcuts {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* 모바일 */
+    @media (max-width: 480px) {
+      body {
+        align-items: flex-start;
+        padding-top: 60px;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .time {
+        font-size: 26px;
+        margin-bottom: 32px;
+      }
+
+      .search-box {
+        padding-left: 15px;
+      }
+
+      .search-button {
+        padding: 12px 15px;
+        font-size: 14px;
+      }
+
+      .shortcuts {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <!-- 이름 -->
+    <h1>조해정</h1>
+
+    <!-- 파랑 / 빨강 / 노랑 / 초록 포인트 -->
+    <div class="color-line"></div>
+
+    <!-- 오늘 날짜 -->
+    <div id="date" class="date"></div>
+
+    <!-- 현재 시간 -->
+    <div id="time" class="time"></div>
+
+
+    <!-- Google 검색창 -->
+    <form id="searchForm" class="search-box">
+
+      <span class="search-icon">⌕</span>
+
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="무엇을 검색할까요?"
+        autocomplete="off"
+      />
+
+      <button
+        class="search-button"
+        type="submit"
+      >
+        웹 검색
+      </button>
+
+    </form>
+
+
+    <!-- 바로가기 -->
+    <div class="shortcut-title">
+      자주 사용하는 서비스
+    </div>
+
+    <div class="shortcuts">
+
+      <a
+        href="https://chatgpt.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shortcut"
+      >
+        <div class="icon chatgpt">AI</div>
+        <span>ChatGPT</span>
+      </a>
+
+
+      <a
+        href="https://mail.google.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shortcut"
+      >
+        <div class="icon gmail">M</div>
+        <span>Gmail</span>
+      </a>
+
+
+      <a
+        href="https://drive.google.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shortcut"
+      >
+        <div class="icon drive">▲</div>
+        <span>Drive</span>
+      </a>
+
+
+      <a
+        href="https://calendar.google.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shortcut"
+      >
+        <div class="icon calendar">31</div>
+        <span>Calendar</span>
+      </a>
+
+
+      <a
+        href="https://www.youtube.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shortcut"
+      >
+        <div class="icon youtube">▶</div>
+        <span>YouTube</span>
+      </a>
+
+    </div>
+
+
+    <div class="footer">
+      MY START PAGE
+    </div>
+
+  </main>
+
+
+  <script>
+
+    // =========================
+    // 오늘 날짜와 현재 시간
+    // =========================
+
+    function updateDateTime() {
+
+      const now = new Date();
+
+      // 날짜 표시
+      const dateText = now.toLocaleDateString(
+        "ko-KR",
+        {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+          weekday: "long"
+        }
+      );
+
+      // 시간 표시
+      const timeText = now.toLocaleTimeString(
+        "ko-KR",
+        {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false
+        }
+      );
+
+      document.getElementById("date").textContent = dateText;
+
+      document.getElementById("time").textContent = timeText;
+    }
+
+
+    // 페이지가 열리면 바로 표시
+    updateDateTime();
+
+
+    // 1초마다 현재 시간 업데이트
+    setInterval(updateDateTime, 1000);
+
+
+
+    // =========================
+    // Google 검색 기능
+    // =========================
+
+    const searchForm =
+      document.getElementById("searchForm");
+
+    const searchInput =
+      document.getElementById("searchInput");
+
+
+    searchForm.addEventListener(
+      "submit",
+      function(event) {
+
+        // 페이지 새로고침 방지
+        event.preventDefault();
+
+        // 입력한 검색어
+        const keyword =
+          searchInput.value.trim();
+
+
+        // 검색어가 비어 있으면 검색하지 않음
+        if (!keyword) {
+
+          searchInput.focus();
+
+          return;
+        }
+
+
+        // Google 검색 주소 생성
+        const googleUrl =
+          "https://www.google.com/search?q=" +
+          encodeURIComponent(keyword);
+
+
+        // 새 탭에서 Google 검색 결과 열기
+        window.open(
+          googleUrl,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      }
+    );
+
+
+    // 페이지가 열리면 검색창에 커서 위치
+    window.addEventListener(
+      "load",
+      function() {
+
+        searchInput.focus();
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
